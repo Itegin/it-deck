@@ -4,6 +4,158 @@ Newest first. Versions are git tags; `main` between tags is unreleased.
 
 ---
 
+## v0.7.0 — 2026-10-28
+
+### Added
+
+- **Mic input** tile: switches between the PC's microphones. Switching also
+  moves the Communications microphone, so a call follows it.
+- **Mic volume** tile: a slider for the microphone level.
+- **App volume** tile: a slider for one app's volume. Pick the app from the
+  ones playing sound now, or type its exe name. It is dimmed while the app is
+  not playing sound.
+- **Now playing** widget: the track playing on the PC, with previous,
+  play/pause and next buttons.
+- **Scene** tile: presses several tiles in order with one tap. A scene's steps
+  come with its deck file and are remapped on import. A step on an Audio
+  output or Mic input tile can switch to a chosen device instead of pressing.
+
+- **Trusted HTTPS address** `<id>.lan.itegin.com`: the deck opens on a publicly
+  trusted certificate, so the webcam needs no certificate profile. The QR code
+  opens the setup page, which uses the trusted address when it works and falls
+  back to the local certificate otherwise (that certificate stays as a
+  fallback). An existing install shows one "new address" card. Opt out with
+  `DOMAIN_CERT=0` in `config.env`.
+  Nothing is sent to itegin.com, and no certificate is ordered, until the first
+  webcam use ("Install camera" or the phone's webcam button). The service
+  deletes an install after 180 days without contact; the PC then registers again
+  (a new address) on its next webcam use.
+
+- **IT-Deck key.** A key from the author (Settings → IT-Deck key, then Save
+  changes) unlocks 1080p, 60 fps and turning the `[IT-Deck]` mark Off (More →
+  watermark; On stays the default and applies from the next camera start),
+  and every locked feature added later. It is one signed text: nothing is
+  checked online per use, and it works offline and after a reinstall. While a
+  key is saved, IT-Deck fetches a signed list of withdrawn keys from itegin.com
+  at start; if that fails, the key keeps working.
+
+### Changed
+
+- **Random tokens on a new install.** The phone token and the agent token are
+  made at first start, written like `k7m2-xp9d` (typed on a phone, the dash,
+  spaces and capitals don't matter). The QR code and **Copy link** carry the
+  phone token, **Open Studio** signs Studio in by itself, and both tokens are in
+  the IT-Deck window (Settings) and Studio → Access, each with **Copy**. An
+  existing install is not changed: if it still uses `admin`, the window and
+  Studio → Access say "Default token — change it". In the window, Settings
+  lets you type either token or **Generate** one; one **Save changes** button
+  for the whole window applies it. Ten wrong tokens in a minute from one
+  device lock it out for a minute.
+- **One Save changes button in the window's Settings.** Start with Windows, the
+  language and the tokens are edits until you press it; it is live only while
+  something differs, and closing Settings with unsaved edits asks first. The
+  language hint (it applies after IT-Deck restarts) is always visible.
+- **Only IT-Deck's own addresses are answered.** The Host must be an IP,
+  `localhost` or the install's own `<id>.lan.itegin.com`; any other name gets
+  403 (a website can no longer reach the deck by pointing its own name at your
+  PC). A device reached as `my-pc.local` stops working: use the IP address.
+- **The deck list needs a token.** `GET /api/workspaces` (every tile's
+  settings) is no longer open to the whole network.
+- **itdeck-lan** counts an IPv6 client by its /64 for rate limits, and prunes
+  records not heard from in 180 days once a day, not only at start.
+- **Privacy notice** names what Google's icon service and the address
+  service's order records receive.
+- **Project links.** Studio's header and the PC window have **Support the
+  project** and **Project site** buttons (purple, the logo's colour). Studio's
+  footer shows the copyright line and a Privacy link.
+- **Privacy notice.** `PRIVACY.md` (and `PRIVACY.ru.md`) lists every request
+  IT-Deck makes and how to turn each one off.
+- **Webcam limit:** the stream is at most 720p at 30 fps, always with the
+  [IT-Deck] watermark. 1080p, 60 fps and removing the watermark stay in the
+  quality settings, locked and tagged "Coming later". A 1080p or 60 fps choice
+  saved by an older version becomes 720p30.
+- **A fresh install now picks port `6767`** (HTTPS: the next free one, `6768`).
+  Existing installs keep the port in their `config.env`, so phone links don't
+  change.
+- **Start with Windows** now starts IT-Deck minimised to the taskbar instead of
+  opening its window at sign-in. Launching `ITDeck.exe` again brings up the
+  running window instead of the "already running" error. An existing
+  start-with-Windows setting is upgraded on the first start.
+- **The offline clock looks like a StandBy clock.** When IT-Deck or the agent
+  is gone, the deck shows the time and the date side by side on a black
+  screen (stacked in portrait), whatever the theme. The weather is no longer
+  shown there.
+
+- **Origin check:** a WebSocket from another web origin is refused.
+- **Faster start:** the window opens at once, and the port check is instant.
+- **Smaller exe:** about 27.5 MB, built from one spec file. Releases carry a
+  `SHA256SUMS` file.
+- **Lower CPU and battery use:** the agent reads only what is on the deck and
+  sends only changes; a tile press no longer writes to disk; responses are
+  gzipped; the phone loads about 31% less at start; Liquid Glass has no blur.
+- **Webcam:** drops to 1 fps while no app uses the camera; a one-time Auto-Lock
+  hint; the label shows the real resolution; faster recovery after packet loss.
+- **Studio** makes fewer agent calls while you edit.
+- **Removed** the unused screenshot upload endpoint.
+
+### Fixed
+
+- **iPhone: the deck loads the new app after an update.** Safari could keep
+  an old script from before the update, and the webcam screen then failed to
+  load. The pages now fetch their scripts and styles under a new address
+  whenever any of them changes.
+- **Webcam: a VPN blocking the helper is named.** A VPN in TUN mode can stop
+  itdeck-cam from connecting to IT-Deck. The phone no longer asks to "Install
+  camera"; it says the PC could not start the webcam, and the IT-Deck window
+  shows what to exclude in the VPN. The helper now runs from
+  `%LOCALAPPDATA%\IT-Deck\bin\itdeck-cam.exe`, a path a VPN can exclude, not
+  from a temporary folder that changes at every start.
+- **Phone: a rejected token backs off.** The deck no longer reloads every
+  second; it waits longer between tries.
+- **Phone: a frozen connection is replaced.** Coming back to the deck after
+  more than 3 s replaces a socket that iOS froze silently. A connection stuck
+  connecting is dropped after 8 s.
+- **Phone: no connection is reported.** A press or Send text with no connection
+  shows "No connection to IT-Deck" instead of doing nothing. The text sheet
+  stays open.
+- **Phone: a failed refresh keeps the deck.** The deck stays on screen and the
+  refresh retries.
+- **Phone: sliders stay under the finger.** A slider no longer jumps back while
+  you drag it.
+- **Phone: a scene with broken data** ends in an error instead of hanging.
+- **Studio: "Ask before running"** can be turned off and shows the real setting.
+- **Studio: the preview matches the phone.** The tile text colour in the
+  preview is the same as on the phone.
+- **Studio: Delete tile and Compact layout confirm** in a Graphite dialog.
+- **Studio: a late save** no longer closes another tile's editor.
+- **Studio's replies** (Start Menu list, icons, devices) are no longer sent to
+  every phone.
+- **A malformed request from a phone is refused** instead of breaking its
+  connection.
+- **One failing startup step** no longer stops IT-Deck from starting.
+- **The VPN tile** is added to the first deck, not to deck 1 by id.
+- **The HTTPS key and certificate** are written safely and re-issued if they
+  don't match.
+- **Webcam: fewer debug files.** No debug snapshot is written every 10 s.
+  `itdeck-cam.log` rotates at 5 MB and gets a stats line every 10 s, or at once
+  on loss, size change, start or idle.
+- **PC window: its own checks ignore the system proxy.** `config.env` keeps
+  hand-added keys such as `UPDATE_CHECK=0` and reads cp1251 files.
+- **PC window: ports and startup.** A busy port is no longer picked. Startup
+  failures show a message.
+- **PC window: desktop shortcut.** It follows the real Desktop (OneDrive too)
+  and is only created on first run.
+- **PC window: Remove IT-Deck** deletes only IT-Deck's own files from a custom
+  data folder.
+- **PC window: New PIN** no longer freezes the window. Paths with `#` or `%`
+  work. Exit also stops the webcam helper.
+- **Agent: a malformed command can't crash it.** Volume is clamped to 0–100
+  with a plain error. The VPN toggle expands `%VAR%` in its path.
+- **Agent: the legacy scheduled task** runs at normal priority and on battery.
+- **Agent: requirements** say Python 3.10–3.12.
+
+---
+
 ## v0.6.1 — 2026-10-19
 
 ### Added
@@ -155,10 +307,10 @@ Newest first. Versions are git tags; `main` between tags is unreleased.
   instead of showing the deck picker.
 - A new deck whose name is taken gets numbered (`New deck (2)`), as an
   import already did, and its grid size is bounded like a deck file's.
-- **IT-Deck stays free and non-commercial for good.** The licence is
-  unchanged (PolyForm Noncommercial); the notes on what a paid edition would
-  need are gone from `THIRD-PARTY-NOTICES.md`, and the README says commercial
-  use is by agreement with the author only.
+- **Licence notes cleaned up.** The licence is unchanged (PolyForm
+  Noncommercial); the notes on what a paid edition would need are gone from
+  `THIRD-PARTY-NOTICES.md`, and the README says commercial use is by agreement
+  with the author only.
 
 ---
 

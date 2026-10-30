@@ -22,13 +22,13 @@ metadata or bundled licence file.
 | Uvicorn | 0.32.0 | BSD-3-Clause | backend server |
 | websockets | 13.1 | BSD-3-Clause | backend and agent WebSockets |
 | python-dotenv | 1.0.1 | BSD-3-Clause | reading `config.env` |
-| python-multipart | 0.0.12 | Apache-2.0 | screenshot uploads from the agent |
 | psutil | 7.2.2 | BSD-3-Clause | processes, CPU/RAM/network readings |
 | Pillow | 12.3.0 | MIT-CMU | screenshots, the PC window's rounded look |
 | mss | 10.2.0 | MIT | screenshots |
 | pycaw | 20240210 | MIT | volume and mute |
 | comtypes | 1.2.1 | MIT | Windows audio COM calls |
 | pywin32 | 312 | PSF License | clipboard, Windows APIs |
+| pywinrt (`winrt-runtime`, `winrt-Windows.Media.Control`, `winrt-Windows.Foundation`) | 3.2.1 | MIT | the Now playing widget's media session, through Windows Runtime APIs |
 | qrcode | 8.2 | BSD | the QR code in the PC window |
 | cryptography | 46.0.3 | Apache-2.0 OR BSD-3-Clause | IT-Deck's local certificate authority for HTTPS |
 | OpenSSL | (cryptography's, 3.5) | Apache-2.0 | cryptography's crypto backend |
