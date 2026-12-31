@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in IT-Deck doesn't work as it should
+description: Something in IT-Deck NOVA doesn't work as it should
 labels: [bug]
 body:
   - type: input
@@ -7,14 +7,14 @@ body:
     attributes:
       label: IT-Deck version
       description: Shown in the IT-Deck window and in Studio's What's new.
-      placeholder: v0.5.8
+      placeholder: v1.0.0
     validations:
       required: true
   - type: input
     id: setup
     attributes:
-      label: PC and phone
-      description: Windows version, and the phone with its browser.
+      label: Computer and phone
+      description: Windows or macOS version, and the phone with its browser.
       placeholder: Windows 11 24H2, iPhone 13 / Safari
     validations:
       required: true
@@ -30,6 +30,7 @@ body:
     attributes:
       label: Logs
       description: >-
-        The relevant lines from %LOCALAPPDATA%\IT-Deck\logs\ (backend.log,
-        agent.log, launcher.log). Remove anything you'd rather not share.
+        The relevant lines from the logs folder: %LOCALAPPDATA%\ITDeck-rs\logs on
+        Windows, ~/Library/Application Support/ITDeck-rs/logs on a Mac. Remove
+        addresses, keys and anything you'd rather not share.
       render: text

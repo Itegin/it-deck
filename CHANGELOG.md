@@ -4,6 +4,36 @@ Newest first. Versions are git tags; `main` between tags is unreleased.
 
 ---
 
+## v1.0.0 — 2026-12-31
+
+IT-Deck is now **IT-Deck NOVA**, rewritten in Rust, with an app for macOS.
+
+### Added
+
+- **macOS app** (macOS 11 and later).
+- **Dictation:** tap a tile or press a shortcut and speak, the words appear where the cursor is. English, Russian and
+  Ukrainian, recognised on the computer.
+- **The island:** a small bar with the track and its buttons, which also shows dictation.
+- **Sound and games** on Windows: the volume of each program, sound profiles, music that goes down while people talk, and
+  cards that can be pulled out onto the desktop.
+- **New tiles:** AI agents, Agent limits, OBS, Volume meter and your own GIF, picture or video.
+- **Quiet an app** tile (Windows): choose a program that has sound, then mute it or set its volume, all on the phone.
+- **A short sound** with the messages of AI agents. The gear on the phone and Studio switch it off.
+- **14 ready decks** and **ten palettes** for the deck, twelve for the window.
+
+### Changed
+
+- A new window: choose the deck or the deck with the webcam, scan the code, done.
+- **Audio output** opens the list of devices, each with its picture.
+- The webcam streams up to 720p at 30 fps without a key. A key from the author unlocks 1080p, 60 fps
+  and the option to hide the watermark.
+- The camera is called **IT-Deck NOVA Camera**. Choose it once again in your apps.
+- Weather comes from MET Norway, and cities are looked up offline.
+- Settings are kept in a new folder, `ITDeck-rs`.
+- New terms: free to use, all rights reserved. Versions before 1.0.0 stay under their old licence.
+
+---
+
 ## v0.7.0 — 2026-10-28
 
 ### Added
