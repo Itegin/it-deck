@@ -64,8 +64,8 @@ IT-Deck NOVA можно пользоваться бесплатно. Все пр
 ## Авторы
 
 IT-Deck делает [Itegin](https://github.com/Itegin). [Kweekov](https://github.com/Kweekov) участвует как контрибьютор: вид
-окна, островок и микшер выросли из проекта NOVA, автор которого Kweekov. Все авторы в [CONTRIBUTORS.md](CONTRIBUTORS.md),
-библиотеки, картинки и данные в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+окна, островок и микшер выросли из проекта NOVA, автор которого Kweekov. Автор двух анимаций
+деки «Аниме»: [lyazgg](https://www.instagram.com/lyazgg/). Все авторы в [CONTRIBUTORS.md](CONTRIBUTORS.md), библиотеки, картинки и данные в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Названия и логотипы других программ и сайтов принадлежат их владельцам и только показывают, что открывает плитка. IT-Deck
 независимый проект и с ними не связан.

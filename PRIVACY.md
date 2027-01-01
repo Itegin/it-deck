@@ -1,6 +1,6 @@
 # IT-Deck NOVA privacy notice
 
-For version 1.0.0. **[Русская версия](PRIVACY.ru.md)**
+For version 1.0.1. **[Русская версия](PRIVACY.ru.md)**
 
 IT-Deck runs on your computer, and your phone talks to it over your home network. There are no accounts, ads, analytics or
 telemetry. The program goes online only in the cases below.

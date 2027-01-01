@@ -68,7 +68,7 @@ Both model files are downloaded on request.
 ## Pictures of the Anime preset
 
 Two of the four pictures are fan art by [lyazgg](https://www.instagram.com/lyazgg/), shortened and
-compressed. The rights stay with the artist.
+compressed. Used with the artist's permission; the rights stay with the artist.
 The other two are the project's own drawings.
 
 ## Data and services

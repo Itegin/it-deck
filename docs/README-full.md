@@ -76,9 +76,10 @@ administrator** in the exe's **Properties → Compatibility**.
 
 1. Click **+** in an empty cell or **New tile**.
 2. Choose what the tile does.
-3. Press **Save**. The tile is on the phone right away.
+3. Choose its size: on the small map of the deck press the cell the tile should reach.
+4. Press **Save**. The tile is on the phone right away.
 
-Drag tiles to move them. An icon can be a symbol, a logo, up to three characters, an emoji or the icon of the site.
+Drag tiles to move them. To resize one, press it and open **Size and position**. An icon can be a symbol, a logo, up to three characters, an emoji or the icon of the site.
 
 **Ready decks.** There are 14: Home, Work, Browser, Slides, Music & video, Anime, Gamer, Discord, Calls, Streamer, AI
 assistants, Code, Design and Editing. With several decks, swipe sideways on the phone.
@@ -110,6 +111,7 @@ Windows 11 only.
 
 - The camera stops by itself 15 seconds after the last app closes it, and when the phone is locked.
 - Without a key, you get up to 720p at 30 fps with the `[IT-Deck]` watermark. A key from the author unlocks 1080p, 60 fps and the option to hide the watermark.
+- While the camera works, you see yourself on the Webcam tile, as in a mirror.
 - In Discord and Zoom your own preview looks mirrored. Other people see the picture the right way round.
 - The webcam opens at a trusted address of its own, `<id>.lan.itegin.com`, so nothing has to be installed on the phone. What is
   sent for that is in the [privacy notice](../PRIVACY.md).
@@ -165,6 +167,7 @@ Too many wrong keys from one device lock it out for a minute.
 | What you see | What to do |
 | --- | --- |
 | The link doesn't open on the phone | Check that both are on the same Wi-Fi and the phone has no VPN. Then press **Doesn't open?** in the window: it can allow IT-Deck in the Windows firewall and try another address |
+| The webcam doesn't work with a VPN on the phone | Allow the local network in the VPN and let `lan.itegin.com` go directly, or turn the VPN off while the camera works |
 | The window says a VPN is in the way | Turn on LAN bypass in the VPN on the computer |
 | The deck shows only a clock | IT-Deck is closed on the computer. Start it again |
 | "Token rejected", or the phone asks for a key | Point the phone at the code in the window again |

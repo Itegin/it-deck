@@ -7,7 +7,7 @@ body:
     attributes:
       label: IT-Deck version
       description: Shown in the IT-Deck window and in Studio's What's new.
-      placeholder: v1.0.0
+      placeholder: v1.0.1
     validations:
       required: true
   - type: input

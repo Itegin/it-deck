@@ -4,6 +4,25 @@ Newest first. Versions are git tags; `main` between tags is unreleased.
 
 ---
 
+## v1.0.1 — 2027-01-01
+
+### Added
+
+- **The Webcam tile is a small mirror** (Windows 11): while the phone is the camera, you see yourself on the tile. The picture that
+  apps on the PC get does not change.
+- **You choose the size of a new tile** on a small map of the deck. The same map resizes a tile you already have.
+
+### Changed
+
+- Studio on the phone: bigger cells to press, and no numbers to type for the size.
+- Webcam and VPN: with a VPN on, the PC keeps giving the phone its home address (Windows), and the phone says when a VPN may be in the way.
+
+### Fixed
+
+- A tile kept its old name, such as "Screenshot", after you changed what it does.
+
+---
+
 ## v1.0.0 — 2026-12-31
 
 IT-Deck is now **IT-Deck NOVA**, rewritten in Rust, with an app for macOS.

@@ -60,8 +60,8 @@ IT-Deck NOVA is free to use. All rights reserved: the program may not be copied,
 ## Authors
 
 [Itegin](https://github.com/Itegin) makes IT-Deck. [Kweekov](https://github.com/Kweekov) is a contributor: the look of the
-window, the island and the mixer grew out of Kweekov's project NOVA. Everyone is in [CONTRIBUTORS.md](CONTRIBUTORS.md),
-libraries, pictures and data are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+window, the island and the mixer grew out of Kweekov's project NOVA. Two animations of the Anime
+deck are by [lyazgg](https://www.instagram.com/lyazgg/). Everyone is in [CONTRIBUTORS.md](CONTRIBUTORS.md), libraries, pictures and data are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Names and logos of other programs and sites belong to their owners and only show what a tile opens. IT-Deck is an independent
 project, not affiliated with them.
